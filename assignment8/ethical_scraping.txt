@@ -1,0 +1,13 @@
+Task 5: Ethical Web Scraping
+1. Restricted sections:
+Wikipedia restricts crawling of paths such as /w/, /api/, /trap/, and /wiki/Special:. 
+It also restricts specific pages, including deletion discussions, copyright-related pages, administrative pages, and user investigation pages. 
+Some exceptions are explicitly allowed.
+
+2. User-agent-specific rules:
+Yes. Some bots, such as MJ12bot, wget, HTTrack, and WebCopier, are completely disallowed (Disallow: /).
+SemrushBot has a crawl delay of 5 seconds. Other crawlers follow the general rules under User-agent: *.
+
+3. Why websites use robots.txt:
+Websites use robots.txt to communicate crawling preferences to automated bots. 
+These rules help control server load, protect certain sections from crawling, and encourage responsible access to website content.
