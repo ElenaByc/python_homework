@@ -1,4 +1,17 @@
 
+# Task 1: Check robots.txt to Ensure Policy Compliance
+# #Checked robots.txt.
+# Books to Scrape: no robots.txt (404); the demo site is intended for scraping practice.
+# Durham County Library: User-agent: * / Disallow: / — automated access is disallowed.
+
+
+# Task 2: Understanding HTML and the DOM for Books to Scrape
+# Book: article.product_pod
+# Title: h3 a (title attribute)
+# Price: p.price_color
+# Rating: p.star-rating (class attribute)
+
+
 # Task 3: Scrape books using Selenium
 
 from selenium import webdriver
