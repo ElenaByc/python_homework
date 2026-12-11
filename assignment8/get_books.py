@@ -1,6 +1,6 @@
 
 # Task 1: Check robots.txt to Ensure Policy Compliance
-# #Checked robots.txt.
+# Checked robots.txt.
 # Books to Scrape: no robots.txt (404); the demo site is intended for scraping practice.
 # Durham County Library: User-agent: * / Disallow: / — automated access is disallowed.
 
@@ -19,6 +19,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 import pandas as pd
+import json
 
 # Set up Chrome WebDriver
 service = Service(ChromeDriverManager().install())
@@ -50,5 +51,14 @@ try:
     df = pd.DataFrame(results)
     print(df)
 
+    # Task 4: Write out the Data
+    # Save data to CSV
+    df.to_csv("get_books.csv", index=False)
+
+    # Save data to JSON
+    with open("get_books.json", "w") as json_file:
+        json.dump(results, json_file, indent=4)
+
 finally:
     driver.quit()
+
