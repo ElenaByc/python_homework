@@ -1,0 +1,7 @@
+Task 6: Scraping Structured Data
+
+1. Challenge: Finding the correct page with the OWASP Top 10 list.
+   Solution: Navigated from the OWASP project page to the OWASP Top 10:2025 page.
+
+2. Challenge: Selecting only the ten vulnerability links without capturing unrelated links.
+   Solution: Inspected the HTML structure using Chrome DevTools and used a specific XPath based on the heading ID and its following ordered list.
