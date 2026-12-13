@@ -1,5 +1,7 @@
 import sqlite3
 
+conn = None
+
 try:
     # Task 1: Connect to the database
     conn = sqlite3.connect("../db/magazines.db")
@@ -47,9 +49,7 @@ try:
         )
     """)
 
-    # conn.close()
-    # print("All tables created successfully.")
-    print("All tables are created.")
+    print("All tables are ready.")
 
     # Task 3: Add a publisher if it does not already exist
     def add_publisher(name):
@@ -225,8 +225,43 @@ try:
     # Save changes to the database
     conn.commit()
 
-    # Close the database connection
-    conn.close()
+    # Task 4: Retrieve all information from the subscribers table
+    print()
+    print("-------------------------------------------")
+    print("All subscribers:")
+    print("-------------------------------------------")
+    cursor = conn.execute("SELECT * FROM subscribers")
+    for row in cursor:
+        print(row)
+
+    # Task 4: Retrieve all magazines sorted by name
+    print()
+    print("-------------------------------------------")
+    print("All magazines sorted by name:")
+    print("-------------------------------------------")
+    cursor = conn.execute("SELECT * FROM magazines ORDER BY name")
+    for row in cursor:
+        print(row)
+
+    # Task 4: find magazines for a particular publisher (JOIN)
+    print()
+    publisher_name = "Publisher_1"
+    print("-------------------------------------------")
+    print(f"All magazines for publisher {publisher_name}:")
+    print("-------------------------------------------")
+    cursor = conn.execute(
+        "SELECT magazines.name FROM magazines "
+        "JOIN publishers ON magazines.publisher_id = publishers.publisher_id "
+        "WHERE publishers.name = ?",
+        (publisher_name,)
+    )
+    for row in cursor:
+        print(row)
 
 except sqlite3.Error as e:
     print(f"Database error: {e}")
+
+finally:
+    # Close the database connection if it was opened
+    if conn is not None:
+        conn.close()
