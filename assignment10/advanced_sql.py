@@ -135,3 +135,34 @@ with sqlite3.connect("../db/lesson.db") as conn:
 
     for row in results:
         print(f"{row[0]} | {row[1]} | {row[2]}")
+
+    # Task 4: Aggregation with HAVING
+
+    # Find employees who have handled more than five orders
+    cursor.execute("""
+        SELECT
+            employees.employee_id,
+            employees.first_name,
+            employees.last_name,
+            COUNT(orders.order_id) AS order_count
+        FROM employees
+        JOIN orders ON employees.employee_id = orders.employee_id
+        GROUP BY
+            employees.employee_id,
+            employees.first_name,
+            employees.last_name
+        HAVING COUNT(orders.order_id) > 5
+        ORDER BY order_count DESC;
+    """)
+
+    # Retrieve and print the results
+    results = cursor.fetchall()
+
+    print()
+    print("-----------------------------------------")
+    print("Task 4: Employees with more than 5 orders")
+    print("-----------------------------------------")
+    print("Employee ID | First Name | Last Name | Order Count")
+
+    for row in results:
+        print(f"{row[0]} | {row[1]} | {row[2]} | {row[3]}")
